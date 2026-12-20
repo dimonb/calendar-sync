@@ -58,8 +58,10 @@ spec:
               image: "ghcr.io/dimonb/calendar-sync/calendar-sync:latest"
               imagePullPolicy: IfNotPresent
               env:
+                # HyperDX's in-cluster collector (dimonb/k8s-dibot, kustomize/hyperdx/agent.yaml):
+                # plain grpc, no key, the collector adds it.
                 - name: OLTP_EXPORTER_ENDPOINT
-                  value: ""
+                  value: "http://hyperdx-agent.hyperdx.svc.cluster.local:4317"
                 - name: CONFIG_PATH
                   value: "/data/config.yaml"
                 - name: DEPLOY_ENV
