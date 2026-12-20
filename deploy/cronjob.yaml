@@ -62,11 +62,6 @@ spec:
                   value: ""
                 - name: CONFIG_PATH
                   value: "/data/config.yaml"
-                - name: UPTRACE_DSN
-                  valueFrom:
-                    secretKeyRef:
-                      name: calendar-sync-env
-                      key: UPTRACE_DSN
                 - name: DEPLOY_ENV
                   value: "production"
                 - name: LOG_LEVEL
